@@ -17,7 +17,6 @@ public class Activite {
     @NotEmpty
     private String titre;
     private String descriptif;
-    @NotNull
     @ManyToOne
     private Utilisateur responsable;
     public Activite(){

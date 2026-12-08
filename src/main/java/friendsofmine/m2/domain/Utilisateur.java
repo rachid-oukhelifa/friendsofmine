@@ -23,7 +23,7 @@ public class Utilisateur {
     @NotNull
     @Email
     private String email ;
-    @OneToMany(mappedBy = "responsable", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "responsable", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Activite> listeAct;
     public Utilisateur(){
 

@@ -1,5 +1,6 @@
 package friendsofmine.m2.services;
 
+import friendsofmine.m2.domain.Activite;
 import friendsofmine.m2.domain.Utilisateur;
 import friendsofmine.m2.repositories.UtilisateurRepository;
 import org.springframework.stereotype.Service;
@@ -27,5 +28,13 @@ public class UtilisateurService {
 
     public UtilisateurRepository getUtilisateurRepository() {
         return utilisateurRepository;
+    }
+
+    public void deleteUtilisateur(Utilisateur user) {
+        for(Activite act : user.getActivites() ){
+            act.setResponsable(null);
+        }
+        utilisateurRepository.save(user);
+        utilisateurRepository.delete(user);
     }
 }

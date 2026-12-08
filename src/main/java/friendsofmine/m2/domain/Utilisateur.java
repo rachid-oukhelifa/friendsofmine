@@ -1,11 +1,9 @@
 package friendsofmine.m2.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import org.hibernate.annotations.Cascade;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +23,7 @@ public class Utilisateur {
     @NotNull
     @Email
     private String email ;
-    @OneToMany(mappedBy = "responsable")
+    @OneToMany(mappedBy = "responsable", cascade = CascadeType.PERSIST)
     private List<Activite> listeAct;
     public Utilisateur(){
 

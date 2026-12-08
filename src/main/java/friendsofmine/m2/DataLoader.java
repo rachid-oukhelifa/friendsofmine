@@ -36,10 +36,6 @@ public class DataLoader implements ApplicationRunner {
         ed     = new Utilisateur("Obrien", "Ed", "ed@rh.com", "M");
         karen  = new Utilisateur("Orzolek", "Karen", "karen@yyy.com", "F");
         julian = new Utilisateur("Casablancas", "Julian", "jc@ts.com", "M");
-        utilisateurService.saveUtilisateur(thom);
-        utilisateurService.saveUtilisateur(ed);
-        utilisateurService.saveUtilisateur(karen);
-        utilisateurService.saveUtilisateur(julian);
     }
 
     public void initActivites() {
@@ -50,13 +46,6 @@ public class DataLoader implements ApplicationRunner {
         jogging         = new Activite("Jogging", "Tous les midis", ed);
         philo           = new Activite("Philo", "Le club des admirateurs de Socrate", thom);
         procrastination = new Activite("Procrastination", "On verra demain", thom);
-        activiteService.saveActivite(guitare);
-        activiteService.saveActivite(muscu);
-        activiteService.saveActivite(poker);
-        activiteService.saveActivite(pingPong);
-        activiteService.saveActivite(jogging);
-        activiteService.saveActivite(philo);
-        activiteService.saveActivite(procrastination);
     }
 
     public Utilisateur getThom() { return thom; }
@@ -75,5 +64,20 @@ public class DataLoader implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         initUtilisateurs();
         initActivites();
+        saveUtilisateursAndActivites();
+    }
+
+    public void saveUtilisateursAndActivites() {
+        thom.getActivites().add(guitare);
+        thom.getActivites().add(philo);
+        thom.getActivites().add(procrastination);
+        ed.getActivites().add(muscu);
+        ed.getActivites().add(jogging);
+        karen.getActivites().add(poker);
+        julian.getActivites().add(pingPong);
+        utilisateurService.saveUtilisateur(thom);
+        utilisateurService.saveUtilisateur(ed);
+        utilisateurService.saveUtilisateur(karen);
+        utilisateurService.saveUtilisateur(julian);
     }
 }

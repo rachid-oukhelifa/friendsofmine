@@ -27,6 +27,9 @@ public class Activite {
         this.titre = titre ;
         this.descriptif = descriptif ;
         this.responsable = responsable;
+        if(this.responsable != null){
+            responsable.getActivites().add(this);
+        }
     }
     public String getTitre(){
         return this.titre;

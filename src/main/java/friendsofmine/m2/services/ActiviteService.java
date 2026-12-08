@@ -48,9 +48,6 @@ public class ActiviteService {
     }
 
     public ArrayList<Activite> findAllActivites() {
-        ArrayList<Activite> activites = new ArrayList<>();
-        activiteRepository.findAll().forEach(activite -> activites.add(activite));
-        activites.sort(Comparator.comparing((Activite activite)-> activite.getTitre()));
-        return activites;
+        return new ArrayList<>(activiteRepository.findAllWithResponsable());
     }
 }

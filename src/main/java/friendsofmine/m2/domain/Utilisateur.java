@@ -25,6 +25,8 @@ public class Utilisateur {
     private String email ;
     @OneToMany(mappedBy = "responsable", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private List<Activite> listeAct;
+    @Version
+    private Long version;
     public Utilisateur(){
 
     }
@@ -73,5 +75,9 @@ public class Utilisateur {
     @JsonIgnore
     public List<Activite> getActivites() {
         return listeAct;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 }

@@ -3,6 +3,7 @@ package friendsofmine.m2.services;
 import friendsofmine.m2.domain.Activite;
 import friendsofmine.m2.domain.Utilisateur;
 import friendsofmine.m2.repositories.UtilisateurRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,5 +37,17 @@ public class UtilisateurService {
         }
         utilisateurRepository.save(user);
         utilisateurRepository.delete(user);
+    }
+    @Cacheable("findUser")
+    public Utilisateur findUtilisateurByEmail(String email) {
+        // simulate slow service
+        try {
+            long time = 3000L;
+            Thread.sleep(time);
+        } catch (InterruptedException e) {
+            throw new IllegalStateException(e);
+        }
+
+        return utilisateurRepository.findByEmail(email);
     }
 }

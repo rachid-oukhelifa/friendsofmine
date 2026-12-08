@@ -1,5 +1,6 @@
 package friendsofmine.m2.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -71,7 +72,7 @@ public class Utilisateur {
     public Long getId() {
         return id;
     }
-
+    @JsonIgnore
     public List<Activite> getActivites() {
         return listeAct;
     }

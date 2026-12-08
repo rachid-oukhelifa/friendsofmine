@@ -7,6 +7,11 @@ import friendsofmine.m2.repositories.UtilisateurRepository;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+
+import static org.hibernate.internal.util.collections.ArrayHelper.forEach;
+
 @Service
 public class ActiviteService {
     private UtilisateurRepository utilisateurRepository;
@@ -40,5 +45,12 @@ public class ActiviteService {
 
     public UtilisateurRepository getUtilisateurRepository() {
         return this.utilisateurRepository;
+    }
+
+    public ArrayList<Activite> findAllActivites() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activiteRepository.findAll().forEach(activite -> activites.add(activite));
+        activites.sort(Comparator.comparing((Activite activite)-> activite.getTitre()));
+        return activites;
     }
 }

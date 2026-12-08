@@ -43,13 +43,13 @@ public class DataLoader implements ApplicationRunner {
     }
 
     public void initActivites() {
-        guitare         = new Activite("Guitare", "Matériel non fourni");
-        muscu           = new Activite("Muscu", "Créneau réservé le mardi");
-        poker           = new Activite("Poker", "Petite blind à 1 euro");
-        pingPong        = new Activite("Ping Pong", "Matériel non fourni");
-        jogging         = new Activite("Jogging", "Tous les midis");
-        philo           = new Activite("Philo", "Le club des admirateurs de Socrate");
-        procrastination = new Activite("Procrastination", "On verra demain");
+        guitare         = new Activite("Guitare", "Matériel non fourni",thom);
+        muscu           = new Activite("Muscu", "Créneau réservé le mardi",ed);
+        poker           = new Activite("Poker", "Petite blind à 1 euro", karen);
+        pingPong        = new Activite("Ping Pong", "Matériel non fourni", julian);
+        jogging         = new Activite("Jogging", "Tous les midis", ed);
+        philo           = new Activite("Philo", "Le club des admirateurs de Socrate", thom);
+        procrastination = new Activite("Procrastination", "On verra demain", thom);
         activiteService.saveActivite(guitare);
         activiteService.saveActivite(muscu);
         activiteService.saveActivite(poker);

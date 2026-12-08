@@ -3,6 +3,8 @@ package friendsofmine.m2.domain;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
@@ -14,12 +16,16 @@ public class Activite {
     @NotEmpty
     private String titre;
     private String descriptif;
+    @NotNull
+    @ManyToOne
+    private Utilisateur responsable;
     public Activite(){
 
     }
-    public Activite (String titre, String descriptif){
+    public Activite (String titre, String descriptif, Utilisateur responsable){
         this.titre = titre ;
         this.descriptif = descriptif ;
+        this.responsable = responsable;
     }
     public String getTitre(){
         return this.titre;
@@ -37,5 +43,13 @@ public class Activite {
 
     public Long getId() {
         return id;
+    }
+
+    public Utilisateur getResponsable() {
+        return responsable;
+    }
+
+    public void setResponsable(Utilisateur responsable) {
+        this.responsable = responsable;
     }
 }

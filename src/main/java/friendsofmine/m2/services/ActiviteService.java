@@ -1,18 +1,28 @@
 package friendsofmine.m2.services;
 
 import friendsofmine.m2.domain.Activite;
+import friendsofmine.m2.domain.Utilisateur;
 import friendsofmine.m2.repositories.ActiviteRepository;
+import friendsofmine.m2.repositories.UtilisateurRepository;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ActiviteService {
+    private UtilisateurRepository utilisateurRepository;
     private ActiviteRepository activiteRepository;
-    public ActiviteService(ActiviteRepository activiteRepository){
+    public ActiviteService(ActiviteRepository activiteRepository, UtilisateurRepository utilisateurRepository){
         this.activiteRepository=activiteRepository;
+        this.utilisateurRepository=utilisateurRepository;
     }
     public Activite saveActivite (Activite activite){
         if(activite == null){
             throw new IllegalArgumentException("Erreur");
+        }
+        Utilisateur responsable = activite.getResponsable();
+        utilisateurRepository.save(responsable);
+        if(!responsable.getActivites().contains(activite)){
+            responsable.getActivites().add(activite);
         }
         return activiteRepository.save(activite);
     }
@@ -26,5 +36,9 @@ public class ActiviteService {
 
     public ActiviteRepository getActiviteRepository(){
         return activiteRepository;
+    }
+
+    public UtilisateurRepository getUtilisateurRepository() {
+        return this.utilisateurRepository;
     }
 }

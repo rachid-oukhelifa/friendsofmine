@@ -3,7 +3,11 @@ package friendsofmine.m2.domain;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Utilisateur {
@@ -20,6 +24,8 @@ public class Utilisateur {
     @NotNull
     @Email
     private String email ;
+    @OneToMany(mappedBy = "responsable")
+    private List<Activite> listeAct;
     public Utilisateur(){
 
     }
@@ -28,6 +34,7 @@ public class Utilisateur {
         this.prenom = prenom ;
         this.email  = email  ;
         this.sexe = sexe ;
+        this.listeAct = new ArrayList<>();
     }
 
     public String getNom() {
@@ -63,5 +70,9 @@ public class Utilisateur {
 
     public Long getId() {
         return id;
+    }
+
+    public List<Activite> getActivites() {
+        return listeAct;
     }
 }

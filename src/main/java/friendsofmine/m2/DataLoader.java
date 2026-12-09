@@ -1,8 +1,10 @@
 package friendsofmine.m2;
 
 import friendsofmine.m2.domain.Activite;
+import friendsofmine.m2.domain.Inscription;
 import friendsofmine.m2.domain.Utilisateur;
 import friendsofmine.m2.services.ActiviteService;
+import friendsofmine.m2.services.InscriptionService;
 import friendsofmine.m2.services.UtilisateurService;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -22,14 +24,28 @@ public class DataLoader implements ApplicationRunner {
     private Activite jogging;
     private Activite philo;
     private Activite procrastination;
+    private Inscription thomAuPingPong;
+    private Inscription thomALaProcrastination;
+    private Inscription edAuJogging;
+    private Inscription karenALaPhilo;
+    private Inscription karenAuPingPong;
+
+
     ActiviteService activiteService;
     UtilisateurService utilisateurService;
-    public DataLoader(ActiviteService activiteService, UtilisateurService utilisateurService){
-        this.activiteService = activiteService;
+    InscriptionService inscriptionService;
+    public DataLoader(UtilisateurService utilisateurService,InscriptionService inscriptionService){
         this.utilisateurService = utilisateurService;
+        this.inscriptionService=inscriptionService;
     }
 
-
+    public void initInscriptions(){
+        thomAuPingPong        = new Inscription(thom, pingPong, null);
+        thomALaProcrastination = new Inscription(thom, procrastination, null);
+        edAuJogging           = new Inscription(ed, jogging, null);
+        karenALaPhilo         = new Inscription(karen, philo, null);
+        karenAuPingPong       = new Inscription(karen, pingPong, null);
+    }
 
     public void initUtilisateurs(){
         thom = new Utilisateur("Yorke","Thom","thom@rh.com","M");
@@ -60,14 +76,35 @@ public class DataLoader implements ApplicationRunner {
     public Activite getJogging() { return jogging; }
     public Activite getPhilo() { return philo; }
     public Activite getProcrastination() { return procrastination; }
+
+    public Inscription getEdAuJogging() {
+        return edAuJogging;
+    }
+    public Inscription getThomAuPingPong(){
+        return thomAuPingPong;
+    }
+
+    public Inscription getThomALaProcrastination() {
+        return thomALaProcrastination;
+    }
+
+    public Inscription getKarenALaPhilo() {
+        return karenALaPhilo;
+    }
+
+    public Inscription getKarenAuPingPong() {
+        return karenAuPingPong;
+    }
+
     @Override
     public void run(ApplicationArguments args) {
         initUtilisateurs();
         initActivites();
-        saveUtilisateursAndActivites();
+        initInscriptions();
+        saveUtilisateursAndActivitesAndInscriptions();
     }
 
-    public void saveUtilisateursAndActivites() {
+    public void saveUtilisateursAndActivitesAndInscriptions() {
         thom.getActivites().add(guitare);
         thom.getActivites().add(philo);
         thom.getActivites().add(procrastination);
@@ -79,5 +116,10 @@ public class DataLoader implements ApplicationRunner {
         utilisateurService.saveUtilisateur(ed);
         utilisateurService.saveUtilisateur(karen);
         utilisateurService.saveUtilisateur(julian);
+        inscriptionService.saveInscription(thomAuPingPong);
+        inscriptionService.saveInscription(thomALaProcrastination);
+        inscriptionService.saveInscription(edAuJogging);
+        inscriptionService.saveInscription(karenALaPhilo);
+        inscriptionService.saveInscription(karenAuPingPong);
     }
 }

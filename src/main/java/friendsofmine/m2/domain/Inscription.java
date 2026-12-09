@@ -25,6 +25,11 @@ public class Inscription {
     public Inscription(){
 
     }
+    public Inscription(Utilisateur user, Activite act, Date date){
+        this.participant = user;
+        this.activite =act;
+        this.dateInscription = date;
+    }
 
     public void setActivite(Activite activite) {
         this.activite = activite;
@@ -36,5 +41,21 @@ public class Inscription {
 
     public void setParticipant(Utilisateur participant) {
         this.participant = participant;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Activite getActivite() {
+        return activite;
+    }
+
+    public Utilisateur getParticipant() {
+        return participant;
+    }
+
+    public Date getDateInscription() {
+        return dateInscription;
     }
 }
